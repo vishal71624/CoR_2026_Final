@@ -236,11 +236,11 @@ function PlayerPodium({ entries, scoreKey }: { entries: Player[]; scoreKey: keyo
   return (
     <div className="flex items-end justify-center gap-6 mb-8">
       {/* 2nd */}
-      <PodiumBlock entry={entries[1]} score={entries[1][scoreKey] as number} place={2} animate={animate} delay={200} height="h-28" color="text-gray-400" bg="from-gray-500/20 to-gray-400/10" border="border-gray-500/30" icon={<Medal className="w-10 h-10 mx-auto text-gray-400" />} />
+      <PodiumBlock entry={entries[1]} score={entries[1][scoreKey] as number} place={2} animate={animate} delay={200} height="h-28" color="text-blue-400" bg="from-blue-500/20 to-blue-400/10" border="border-blue-500/30" icon={<Medal className="w-10 h-10 mx-auto text-blue-400" />} />
       {/* 1st */}
-      <PodiumBlock entry={entries[0]} score={entries[0][scoreKey] as number} place={1} animate={animate} delay={0} height="h-36" color="text-yellow-500" bg="from-yellow-500/20 to-yellow-400/10" border="border-yellow-500/30" icon={<Crown className="w-12 h-12 mx-auto text-yellow-500 animate-pulse" />} />
+      <PodiumBlock entry={entries[0]} score={entries[0][scoreKey] as number} place={1} animate={animate} delay={0} height="h-36" color="text-cyan-400" bg="from-cyan-400/20 to-cyan-300/10" border="border-cyan-400/30" icon={<Crown className="w-12 h-12 mx-auto text-cyan-400 animate-pulse" />} />
       {/* 3rd */}
-      <PodiumBlock entry={entries[2]} score={entries[2][scoreKey] as number} place={3} animate={animate} delay={400} height="h-24" color="text-amber-700" bg="from-amber-700/20 to-amber-600/10" border="border-amber-700/30" icon={<Medal className="w-10 h-10 mx-auto text-amber-700" />} />
+      <PodiumBlock entry={entries[2]} score={entries[2][scoreKey] as number} place={3} animate={animate} delay={400} height="h-24" color="text-blue-600" bg="from-blue-600/20 to-blue-500/10" border="border-blue-600/30" icon={<Medal className="w-10 h-10 mx-auto text-blue-600" />} />
     </div>
   )
 }
@@ -259,7 +259,7 @@ function PodiumBlock({ entry, score, place, animate, delay, height, color, bg, b
         <p className="text-xs text-muted-foreground">{entry.college || '-'}</p>
       </div>
       <div className={`${height} bg-gradient-to-t ${bg} rounded-t-lg border ${border} flex items-center justify-center relative overflow-hidden`}>
-        {place === 1 && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(234,179,8,0.3),transparent_70%)]" />}
+        {place === 1 && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(34,211,238,0.3),transparent_70%)]" />}
         <span className={`${place === 1 ? 'text-4xl' : 'text-3xl'} font-bold ${color} relative z-10`}>{score}</span>
       </div>
     </div>
@@ -293,22 +293,22 @@ function PlayerTable({ entries, scoreKey, label, isLoading, autoRefresh }: {
             <div
               key={player.id}
               className={`flex items-center gap-4 p-4 transition-all ${
-                index === 0 ? 'border-l-2 border-l-yellow-500 bg-yellow-500/5'
-                  : index === 1 ? 'border-l-2 border-l-gray-400 bg-gray-400/5'
-                  : index === 2 ? 'border-l-2 border-l-amber-700 bg-amber-700/5'
+                index === 0 ? 'border-l-2 border-l-cyan-400 bg-cyan-400/5'
+                  : index === 1 ? 'border-l-2 border-l-blue-400 bg-blue-400/5'
+                  : index === 2 ? 'border-l-2 border-l-blue-600 bg-blue-600/5'
                   : 'hover:bg-muted/30'
               }`}
             >
               <div className="w-8 flex items-center">
-                {index === 0 ? <Crown className="w-6 h-6 text-yellow-500" />
-                  : index === 1 ? <Medal className="w-6 h-6 text-gray-400" />
-                  : index === 2 ? <Medal className="w-6 h-6 text-amber-700" />
+                {index === 0 ? <Crown className="w-6 h-6 text-cyan-400" />
+                  : index === 1 ? <Medal className="w-6 h-6 text-blue-400" />
+                  : index === 2 ? <Medal className="w-6 h-6 text-blue-600" />
                   : <span className="text-lg font-bold text-muted-foreground">#{index + 1}</span>}
               </div>
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                index === 0 ? 'bg-yellow-500/20 text-yellow-500'
-                  : index === 1 ? 'bg-gray-400/20 text-gray-400'
-                  : index === 2 ? 'bg-amber-700/20 text-amber-700'
+                index === 0 ? 'bg-cyan-400/20 text-cyan-400'
+                  : index === 1 ? 'bg-blue-400/20 text-blue-400'
+                  : index === 2 ? 'bg-blue-600/20 text-blue-600'
                   : 'bg-primary/20 text-primary'
               }`}>
                 {player.name.charAt(0)}
@@ -337,7 +337,7 @@ function PlayerTable({ entries, scoreKey, label, isLoading, autoRefresh }: {
               )}
               <div className="text-left min-w-[60px]">
                 <p className={`text-2xl font-bold ${
-                  index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : index === 2 ? 'text-amber-700' : 'text-foreground'
+                  index === 0 ? 'text-cyan-400' : index === 1 ? 'text-blue-400' : index === 2 ? 'text-blue-600' : 'text-foreground'
                 }`}>{player[scoreKey] as number}</p>
                 <p className="text-xs text-muted-foreground">
                   {scoreKey === 'score' ? 'total pts' : scoreKey === 'round1Score' ? 'R1 pts' : 'R2 pts'}
@@ -423,9 +423,9 @@ function TeamPodium({ entries, scoreKey }: { entries: TeamEntry[]; scoreKey: key
   if (entries.length < 3) return null
 
   const podiumConfig = [
-    { entry: entries[1], place: 2, delay: 200, height: 'h-28', color: 'text-gray-400', bg: 'from-gray-500/20 to-gray-400/10', border: 'border-gray-500/30', icon: <Medal className="w-10 h-10 mx-auto text-gray-400" /> },
-    { entry: entries[0], place: 1, delay: 0, height: 'h-36', color: 'text-yellow-500', bg: 'from-yellow-500/20 to-yellow-400/10', border: 'border-yellow-500/30', icon: <Crown className="w-12 h-12 mx-auto text-yellow-500 animate-pulse" /> },
-    { entry: entries[2], place: 3, delay: 400, height: 'h-24', color: 'text-amber-700', bg: 'from-amber-700/20 to-amber-600/10', border: 'border-amber-700/30', icon: <Medal className="w-10 h-10 mx-auto text-amber-700" /> },
+    { entry: entries[1], place: 2, delay: 200, height: 'h-28', color: 'text-blue-400', bg: 'from-blue-500/20 to-blue-400/10', border: 'border-blue-500/30', icon: <Medal className="w-10 h-10 mx-auto text-blue-400" /> },
+    { entry: entries[0], place: 1, delay: 0, height: 'h-36', color: 'text-cyan-400', bg: 'from-cyan-400/20 to-cyan-300/10', border: 'border-cyan-400/30', icon: <Crown className="w-12 h-12 mx-auto text-cyan-400 animate-pulse" /> },
+    { entry: entries[2], place: 3, delay: 400, height: 'h-24', color: 'text-blue-600', bg: 'from-blue-600/20 to-blue-500/10', border: 'border-blue-600/30', icon: <Medal className="w-10 h-10 mx-auto text-blue-600" /> },
   ]
 
   return (
@@ -438,7 +438,7 @@ function TeamPodium({ entries, scoreKey }: { entries: TeamEntry[]; scoreKey: key
             <p className="text-xs text-muted-foreground truncate">{entry.player1Name}{entry.player2Name ? ` & ${entry.player2Name}` : ''}</p>
           </div>
           <div className={`${height} bg-gradient-to-t ${bg} rounded-t-lg border ${border} flex flex-col items-center justify-center relative overflow-hidden gap-0.5`}>
-            {place === 1 && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(234,179,8,0.3),transparent_70%)]" />}
+            {place === 1 && <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(34,211,238,0.3),transparent_70%)]" />}
             <span className={`${place === 1 ? 'text-4xl' : 'text-3xl'} font-bold ${color} relative z-10`}>{entry[scoreKey] as number}</span>
             <span className="text-xs text-muted-foreground relative z-10">avg pts</span>
           </div>
@@ -475,25 +475,25 @@ function TeamTable({ entries, scoreKey, label, isLoading, autoRefresh }: {
             <div
               key={team.teamCode}
               className={`flex items-center gap-4 p-4 transition-all ${
-                index === 0 ? 'border-l-2 border-l-yellow-500 bg-yellow-500/5'
-                  : index === 1 ? 'border-l-2 border-l-gray-400 bg-gray-400/5'
-                  : index === 2 ? 'border-l-2 border-l-amber-700 bg-amber-700/5'
+                index === 0 ? 'border-l-2 border-l-cyan-400 bg-cyan-400/5'
+                  : index === 1 ? 'border-l-2 border-l-blue-400 bg-blue-400/5'
+                  : index === 2 ? 'border-l-2 border-l-blue-600 bg-blue-600/5'
                   : 'hover:bg-muted/30'
               }`}
             >
               {/* Rank */}
               <div className="w-8 flex items-center">
-                {index === 0 ? <Crown className="w-6 h-6 text-yellow-500" />
-                  : index === 1 ? <Medal className="w-6 h-6 text-gray-400" />
-                  : index === 2 ? <Medal className="w-6 h-6 text-amber-700" />
+                {index === 0 ? <Crown className="w-6 h-6 text-cyan-400" />
+                  : index === 1 ? <Medal className="w-6 h-6 text-blue-400" />
+                  : index === 2 ? <Medal className="w-6 h-6 text-blue-600" />
                   : <span className="text-lg font-bold text-muted-foreground">#{index + 1}</span>}
               </div>
 
               {/* Avatar */}
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                index === 0 ? 'bg-yellow-500/20 text-yellow-500'
-                  : index === 1 ? 'bg-gray-400/20 text-gray-400'
-                  : index === 2 ? 'bg-amber-700/20 text-amber-700'
+                index === 0 ? 'bg-cyan-400/20 text-cyan-400'
+                  : index === 1 ? 'bg-blue-400/20 text-blue-400'
+                  : index === 2 ? 'bg-blue-600/20 text-blue-600'
                   : 'bg-primary/20 text-primary'
               }`}>
                 {team.teamName.charAt(0)}
@@ -526,7 +526,7 @@ function TeamTable({ entries, scoreKey, label, isLoading, autoRefresh }: {
               <div className="flex items-center gap-3 shrink-0">
                 <div className="text-left min-w-[60px]">
                   <p className={`text-2xl font-bold ${
-                    index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : index === 2 ? 'text-amber-700' : 'text-foreground'
+                    index === 0 ? 'text-cyan-400' : index === 1 ? 'text-blue-400' : index === 2 ? 'text-blue-600' : 'text-foreground'
                   }`}>{team[scoreKey] as number}</p>
                   <p className="text-xs text-muted-foreground">
                     {scoreKey === 'avgScore' ? 'avg pts' : scoreKey === 'round1Avg' ? 'R1 avg' : 'R2 avg'}
